@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.json","compilerOptions":{"paths":{"react-router-dom":["./offline/router.tsx"],"lucide-react":["./offline/icons.tsx"]}},"include":["src","offline"]}

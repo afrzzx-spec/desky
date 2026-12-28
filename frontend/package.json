@@ -1,0 +1,8 @@
+{
+  "name":"study-desk",
+  "private":true,
+  "type":"module",
+  "scripts":{"dev":"node node_modules/vite/bin/vite.js","build":"node node_modules/vite/bin/vite.js build","typecheck":"tsc --noEmit"},
+  "dependencies":{"react":"^19.2.0","react-dom":"^19.2.0","react-router-dom":"^7.9.0","lucide-react":"^0.563.0"},
+  "devDependencies":{"vite":"^8.0.0","@types/react":"^19.2.0","@types/react-dom":"^19.2.0","typescript":"^5.9.3","tailwindcss":"^4.1.0","@tailwindcss/vite":"^4.1.0"}
+}
