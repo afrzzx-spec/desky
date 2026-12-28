@@ -16,12 +16,13 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-          cache: pip
-          cache-dependency-path: requirements.txt
       - name: Install Python dependencies
-        run: python -m pip install -r requirements.txt
+        run: |
+          python -m pip install --no-cache-dir "torch==2.9.1+cpu" --extra-index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --no-cache-dir --constraint .github/constraints-ci.txt -r requirements.txt
       - name: Check dependencies and syntax
         run: |
+          python -c "import torch; assert torch.__version__ == '2.9.1+cpu' and torch.version.cuda is None, f'Expected torch 2.9.1+cpu, got {torch.__version__} (CUDA {torch.version.cuda})'; print('PyTorch', torch.__version__, 'CUDA', torch.version.cuda)"
           python -m pip check
           python -m compileall -q backend core rag config tests
       - name: Run offline tests
